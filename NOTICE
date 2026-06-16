@@ -1,0 +1,32 @@
+chrome-bridge-mcp
+=================
+
+This project includes code adapted from GenericAgent
+(https://github.com/lsdefine/GenericAgent), Copyright (c) 2025 lsdefine,
+released under the MIT License.
+
+Files derived from GenericAgent
+-------------------------------
+- chrome_bridge/driver.py
+    derived from TMWebDriver.py
+- chrome_bridge/simphtml.py
+    derived from simphtml.py (verbatim algorithms)
+- chrome_bridge/extension/*
+    derived from assets/tmwd_cdp_bridge/* (manifest.json, background.js,
+    content.js, disable_dialogs.js, popup.html, popup.js)
+- skills/chrome-bridge/SKILL.md
+    rewritten from memory/tmwebdriver_sop.md, scoped to MCP usage
+
+Modifications were made to:
+  * rebrand identifiers (TID prefix, DOM badge id, log prefixes)
+  * switch the Python entry point to MCP server form
+  * add a small CLI for installing the skill and exposing the extension dir
+
+The on-the-wire WebSocket protocol fields (type/id/code/tabId/result/error/
+ack/ext_ready/tabs_update) and the JSON command channel ({cmd: cookies | tabs
+| cdp | batch | management | contentSettings}) are intentionally kept
+identical to the upstream extension so the two implementations remain
+interchangeable.
+
+For the full upstream license text see:
+  https://github.com/lsdefine/GenericAgent/blob/main/LICENSE

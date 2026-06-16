@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chrome-bridge-mcp"
+version = "0.1.0"
+description = "MCP bridge to a real Chrome session — extracted from GenericAgent's TMWebDriver / simphtml / tmwd_cdp_bridge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "chrome-bridge-mcp contributors" }]
+keywords = ["mcp", "chrome", "browser", "automation", "cdp", "agent"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+dependencies = [
+    "mcp>=1.0",
+    "simple-websocket-server>=0.4",
+    "bottle>=0.12",
+    "beautifulsoup4>=4.12",
+    "requests>=2.31",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourname/chrome-bridge-mcp"
+Source = "https://github.com/yourname/chrome-bridge-mcp"
+Upstream = "https://github.com/lsdefine/GenericAgent"
+
+[project.scripts]
+chrome-bridge-mcp = "chrome_bridge.cli:main"
+chrome-bridge-daemon = "chrome_bridge.daemon:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["chrome_bridge*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+chrome_bridge = [
+    "extension/*.js",
+    "extension/*.json",
+    "extension/*.html",
+    "skills/chrome-bridge/*.md",
+]
+
+[tool.setuptools.exclude-package-data]
+chrome_bridge = ["extension/config.js"]
