@@ -27,8 +27,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourname/chrome-bridge-mcp"
-Source = "https://github.com/yourname/chrome-bridge-mcp"
+Homepage = "https://github.com/li704644993/chrome-bridge-mcp"
+Source = "https://github.com/li704644993/chrome-bridge-mcp"
 Upstream = "https://github.com/lsdefine/GenericAgent"
 
 [project.scripts]
